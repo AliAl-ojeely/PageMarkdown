@@ -1,0 +1,17 @@
+# Local build output and caches
+/dist/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+node_modules/
+.playwright/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Generated test screenshots; published copies live under docs/screenshots.
+/tests/*.png

@@ -1,0 +1,56 @@
+name: Verify and package
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m playwright install --with-deps chromium
+      - name: Run Chromium tests
+        run: python tests/run_tests.py
+      - name: Build installable ZIP
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            python scripts/package_release.py --expected-tag "$GITHUB_REF_NAME"
+          else
+            python scripts/package_release.py
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PageMarkdown-installable
+          path: dist/*.zip
+          if-no-files-found: error
+  release:
+    if: startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: PageMarkdown-installable
+          path: dist
+      - name: Publish draft GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          notes="docs/release-notes/${GITHUB_REF_NAME}.md"
+          test -f "$notes"
+          gh release create "$GITHUB_REF_NAME" "dist/PageMarkdown-${GITHUB_REF_NAME}.zip" --verify-tag --title "PageMarkdown ${GITHUB_REF_NAME}" --notes-file "$notes" --draft --prerelease

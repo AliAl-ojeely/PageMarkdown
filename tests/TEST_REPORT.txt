@@ -1,0 +1,87 @@
+PASS full: header, sidebar, comments and footer
+PASS full: DOM order
+PASS semantic heading
+PASS CSS bold
+PASS CSS italic
+PASS combined emphasis
+PASS strikethrough
+PASS font size inferred heading
+PASS Arabic and mixed script
+PASS table header and rows
+PASS escaped table pipe
+PASS nested ordered list
+PASS code block whitespace
+PASS inline code
+PASS quote
+PASS line break
+PASS hidden/collapsed/form values omitted
+PASS alt and placeholders
+PASS unsafe href omitted
+PASS relative links resolved
+PASS open shadow root
+PASS same-origin frame
+PASS CSS-generated optional
+PASS rich formatting
+PASS smart: main only
+PASS links disabled
+PASS metadata disabled
+PASS selection: clips exact range with CSS bold
+PASS selection: empty selection handled
+PASS node budget warning
+PASS preview renders headings and bold
+PASS preview strips active HTML and remote image
+PASS preview safe size
+PASS TXT strips Markdown
+PASS HTML safe export
+PASS popup: full page default
+PASS popup: English compact without overflow
+PASS popup: intrinsic width does not shrink with initial narrow viewport
+PASS popup: English expanded settings without overflow
+PASS popup: smart mode selectable
+PASS popup: selection mode selectable
+PASS popup: Arabic RTL and localized controls
+PASS popup: Arabic compact without overflow
+PASS popup: dark mode
+PASS popup: Arabic expanded settings without overflow
+PASS popup: restricted page with Arabic warning and disabled extract
+PASS popup: restricted page expanded without overflow
+PASS popup: restricted page warning and fallback title translate
+PASS popup: restricted English expanded without overflow
+PASS popup: capture saved and editor URL created
+PASS editor: capture contains actual extracted text
+PASS editor: Arabic language persisted
+PASS editor: theme persisted
+PASS theme: dark body is pure black
+PASS theme: dark export normal contrast >= 4.5
+PASS theme: dark export hover contrast >= 4.5
+PASS theme: dark export active contrast >= 4.5
+PASS theme: dark extract normal contrast >= 4.5
+PASS theme: dark extract hover contrast >= 4.5
+PASS theme: dark extract active contrast >= 4.5
+PASS theme: selected mode keeps selection on hover
+PASS theme: disabled export does not change on hover
+PASS theme: selected split tab keeps accent on hover
+PASS theme: system dark is pure black
+PASS theme: system dark export normal contrast >= 4.5
+PASS theme: system dark export hover contrast >= 4.5
+PASS theme: system dark export active contrast >= 4.5
+PASS editor: English switch
+PASS theme: light export normal contrast >= 4.5
+PASS theme: light export hover contrast >= 4.5
+PASS theme: light export active contrast >= 4.5
+PASS editor: live preview
+PASS editor: replace all
+PASS editor: undo
+PASS editor: redo
+PASS editor: session draft saved
+PASS editor: export md
+PASS editor: export txt
+PASS editor: export html
+PASS editor: export json
+PASS editor: copy payload (mock clipboard)
+PASS editor: preview only
+PASS release version matches popup
+PASS release manifest least privilege
+
+TOTAL 84 PASS
+See docs/TEST_REPORT.md for scope and limitations.
