@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,7 +37,7 @@ jobs:
   release:
     if: startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push'
     needs: verify
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
@@ -54,3 +54,4 @@ jobs:
           notes="docs/release-notes/${GITHUB_REF_NAME}.md"
           test -f "$notes"
           gh release create "$GITHUB_REF_NAME" "dist/PageMarkdown-${GITHUB_REF_NAME}.zip" --verify-tag --title "PageMarkdown ${GITHUB_REF_NAME}" --notes-file "$notes" --draft --prerelease
+
